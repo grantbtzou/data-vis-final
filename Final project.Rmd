@@ -1,0 +1,336 @@
+---
+title: "Data Vis Final Project"
+author: "Grant Zou"
+date: "2025-10-17"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+solutions_summary <- read.csv(
+  "./Solutions/ReFED_US_Food_Waste_Solutions_Summary.csv",
+  skip = 3,      # Skip the first 3 rows
+  header = TRUE  # Use the first row after skipping as column names
+)
+
+
+# --- 1. Select top 10 by net financial benefit ---
+solutions_top10 <- solutions_summary %>%
+  arrange(desc(annual_us_dollars_net_financial_benefit)) %>%
+  slice_head(n = 10)
+
+# --- 2. Pivot to long format (include all 3 financial columns) ---
+solutions_long <- solutions_top10 %>%
+  pivot_longer(
+    cols = c(
+      annual_us_dollars_gross_financial_benefit,
+      annual_us_dollars_cost,
+      annual_us_dollars_net_financial_benefit
+    ),
+    names_to = "type",
+    values_to = "amount"
+  )
+
+# --- 3. Order x-axis by net benefit descending ---
+solutions_long <- solutions_long %>%
+  mutate(
+    solution_name = factor(
+      solution_name,
+      levels = solutions_top10$solution_name[
+        order(solutions_top10$annual_us_dollars_net_financial_benefit, decreasing = TRUE)
+      ]
+    ),
+    # Order the bars within each group: gross → cost → net
+    type = factor(
+      type,
+      levels = c(
+        "annual_us_dollars_gross_financial_benefit",
+        "annual_us_dollars_cost",
+        "annual_us_dollars_net_financial_benefit"
+      ),
+      labels = c("Gross Financial Benefit", "Cost", "Net Financial Benefit")
+    )
+  )
+
+# --- 4. Plot grouped bar chart ---
+ggplot(solutions_long, aes(x = solution_name, y = amount, fill = type)) +
+  geom_col(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Solution Name",
+    y = "US Dollars",
+    title = "Top 10 Solutions by Net Financial Benefit",
+    fill = "Type"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Gross Financial Benefit" = "#2ECC71",  # green
+      "Cost" = "#E74C3C",                    # red
+      "Net Financial Benefit" = "#3498DB"    # blue
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+```
+
+```{r}
+library(shiny)
+library(plotly)
+library(dplyr)
+library(RColorBrewer)
+
+# ---- Load and clean data ----
+causes_summary <- read.csv("./Food Surplus/ReFED_US_Food_Surplus_Cause_Summary.csv",
+                           skip = 3, header = TRUE, stringsAsFactors = FALSE)
+
+names(causes_summary) <- make.names(names(causes_summary))
+causes_summary$tons_surplus_due_to_cause <- as.numeric(gsub(",", "", causes_summary$tons_surplus_due_to_cause))
+causes_summary$year <- as.integer(causes_summary$year)
+causes_summary <- causes_summary %>% mutate(across(where(is.character), trimws))
+
+# ---- Color mapping for cause_group ----
+cause_groups <- sort(unique(causes_summary$cause_group))
+palette <- RColorBrewer::brewer.pal(min(length(cause_groups), 12), "Set3")
+if(length(cause_groups) > 12) palette <- colorRampPalette(palette)(length(cause_groups))
+group_color_map <- setNames(palette, cause_groups)
+
+# ---- UI ----
+ui <- fluidPage(
+  titlePanel("Food Surplus Drill-Down Treemap"),
+  sidebarLayout(
+    sidebarPanel(
+      selectInput("sector", "Select sector:", 
+                  choices = c("All sectors", sort(unique(causes_summary$sector)))),
+      selectInput("year", "Select year:",
+                  choices = c("All years", sort(unique(causes_summary$year))))
+    ),
+   mainPanel(
+  h4("Food Surplus Cause Group Treemap"),
+  plotlyOutput("treemap_group", height = "400px", width = "100%"),
+  h4("Food Surplus Cause Treemap"),
+  plotlyOutput("treemap_name", height = "400px", width = "100%"),
+  verbatimTextOutput("debug_click")
+)
+  )
+)
+# ---- Server ----
+server <- function(input, output, session) {
+
+  # Filter data based on inputs
+  filtered_data <- reactive({
+    df <- causes_summary
+    if(input$sector != "All sectors") df <- df %>% filter(sector == input$sector)
+    if(input$year != "All years") df <- df %>% filter(year == as.integer(input$year))
+    df
+  })
+
+  # Store selected cause_group
+  selected_group <- reactiveVal(NULL)
+
+  # ---- First treemap: Cause Group ----
+ output$treemap_group <- renderPlotly({
+  df <- filtered_data() %>%
+    group_by(cause_group) %>%
+    summarise(ton_surplus = sum(tons_surplus_due_to_cause, na.rm = TRUE))
+
+  df$color <- group_color_map[df$cause_group]
+
+  plot_ly(
+    type = "treemap",
+    labels = df$cause_group,
+    parents = rep("", nrow(df)),
+    values = df$ton_surplus,
+    customdata = df$cause_group,    # <-- Add this line
+    marker = list(colors = df$color),
+    textinfo = "label+value",
+    hovertemplate = "<b>%{label}</b><br>Surplus: %{value:,.0f} tons<extra></extra>",
+    source = "group_tree"
+  )
+})
+
+
+observeEvent(event_data("plotly_click", source = "group_tree"), {
+  click <- event_data("plotly_click", source = "group_tree")
+
+  cat("==== CLICK EVENT ====\n")
+  print(click)
+  cat("======================\n")
+
+  # Use customdata, which we explicitly added to the treemap
+  if (!is.null(click$customdata)) {
+    selected_group(click$customdata[1])
+    cat("✅ Updated selected group:", selected_group(), "\n")
+  } else {
+    cat("⚠️  No customdata in click event\n")
+  }
+})
+  # ---- Debug output ----
+  output$debug_click <- renderPrint({
+    selected_group()  # Show the selected group in the debug output
+  })
+
+  # ---- Second treemap: Cause Name ----
+output$treemap_name <- renderPlotly({
+  req(selected_group())
+  group <- selected_group()
+  cat("=== Rendering second treemap ===\n")
+  cat("Selected group:", group, "\n")
+
+  # Filter for this group
+  group_df <- filtered_data() %>%
+    filter(cause_group == group)
+
+  # Summarize by cause_name
+  df <- group_df %>%
+    group_by(cause_name) %>%
+    summarise(ton_surplus = sum(tons_surplus_due_to_cause, na.rm = TRUE), .groups = "drop") %>%
+    arrange(desc(ton_surplus)) %>%
+    mutate(
+      unique_label = paste(group, cause_name, sep = " - "),  # unique internal label
+      display_label = cause_name                               # what user sees
+    )
+
+  cat("Rows in filtered df:", nrow(df), "\n")
+
+  parent_color <- group_color_map[group]
+
+  if (nrow(df) == 0 || all(is.na(df$cause_name)) || all(df$cause_name == "")) {
+    # --- Fallback: No sub-causes, show just the parent group ---
+    total <- sum(group_df$tons_surplus_due_to_cause, na.rm = TRUE)
+
+    plot_ly(
+      type = "treemap",
+      labels = group,
+      parents = "",
+      values = total,
+      marker = list(colors = parent_color),
+      textinfo = "label+value",
+      hovertemplate = "<b>%{label}</b><br>Surplus: %{value:,.0f} tons<extra></extra>"
+    ) %>%
+      layout(autosize = TRUE,
+             margin = list(l = 0, r = 0, t = 0, b = 0))
+  } else {
+    # --- Normal case: group has sub-causes ---
+    df$parent <- group
+    palette_name <- colorRampPalette(c(parent_color, "#ffffff"))(nrow(df))
+
+    plot_ly(
+      type = "treemap",
+      labels = c(group, df$unique_label),          # unique internal labels
+      parents = c("", df$parent),
+      values = c(sum(df$ton_surplus), df$ton_surplus),
+      text = c(group, df$display_label),           # what user actually sees
+      marker = list(colors = c(parent_color, palette_name)),
+      textinfo = "text+value",
+      hovertemplate = "<b>%{text}</b><br>Surplus: %{value:,.0f} tons<extra></extra>"
+    ) %>%
+      layout(autosize = TRUE,
+             margin = list(l = 0, r = 0, t = 0, b = 0))
+  }
+})
+
+
+}
+
+# ---- Run app ----
+shinyApp(ui, server)
+
+```
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(scales)  # for percent formatting
+
+# ---- Filter data ----
+filtered_surplus_data <- surplus_detail %>%
+  filter(year == 2023, sub_sector == "Colleges & Universities") %>%
+  group_by(food_type) %>%
+  summarise(tons_surplus = sum(tons_surplus, na.rm = TRUE)) %>%
+  arrange(desc(tons_surplus)) %>%
+  mutate(
+    cumulative = cumsum(tons_surplus),
+    cumulative_percent = cumulative / sum(tons_surplus)
+  )
+
+# ---- Make Pareto chart ----
+ggplot(filtered_surplus_data, aes(x = reorder(food_type, -tons_surplus), y = tons_surplus)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  geom_line(aes(y = cumulative_percent * max(tons_surplus), group = 1), color = "red", size = 1) +
+  geom_point(aes(y = cumulative_percent * max(tons_surplus)), color = "red", size = 2) +
+  scale_y_continuous(
+    name = "Tons Surplus",
+    sec.axis = sec_axis(~./max(filtered_surplus_data$tons_surplus), name = "Cumulative %", labels = percent)
+  ) +
+  theme_minimal() +
+  labs(
+    title = "Pareto Chart of Food Surplus by Food Type (Colleges & Universities, 2023)",
+    x = "Food Type"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+```{r}
+cause_summary <- causes_summary %>%
+  filter(year == 2023, sub_sector == "Colleges & Universities") %>%
+  group_by(cause_group) %>%
+  summarise(tons_surplus = sum(tons_surplus_due_to_cause, na.rm = TRUE)) %>%
+  arrange(desc(tons_surplus))
+
+# ---- Bar chart by cause_category ----
+ggplot(cause_summary, aes(x = reorder(cause_group, -tons_surplus), y = tons_surplus)) +
+  geom_bar(stat = "identity", fill = "tomato") +
+  theme_minimal() +
+  labs(
+    title = "Food Surplus by Cause in Colleges & Universities (2023)",
+    x = "Cause Category",
+    y = "Tons Surplus"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r}
+
+```
+
+8 visualizations: 
+
+1. Show wasted food percentages over the years using that box thing (maybe interactive) 
+
+7. Bar chart of most efficient solutions as measured by return / divided cost 
+
+8. Bar chart of least efficient solutions as measured by return / divided cost 
+
+Show the problem: 
+
+1. Show food waste per year over the years animated 
+
+1. Show break down by cause across all years/sectors(shiny app) ✅ 
+
+2. Show break down by State. Each state shows total waste, hover for chart break down by sector ✅ 
+
+2. University food waste break down over the years. Show the most wasted categories of food over time using a stacked bar chart ✅
+
+3. University food waste cause break down ✅
+
+Show the solution: 
+
+4. Bar chart of biggest solutions measured by money saved with their estimated cost next to them ✅
+
+7. Cost vs waste diverted. Show biggest waste diverted
+
+5. University solutions break down by tons diverted 
+
+
+
+

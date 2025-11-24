@@ -1,0 +1,1023 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.1003.1601                               -->
+<workbook original-version='18.1' source-build='2025.2.4 (20252.25.1003.1601)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <VizInTooltipHideWorksheet />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' inline='true' name='federated.03nt4pi04sl6lj1arzlrw094pe08' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='textscan.1k4038o0d3baf51g92yak1q8bamk'>
+            <connection class='textscan' directory='D:/grant/UVA/Fall 25/Data Vis/Final Project/Solutions' filename='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1k4038o0d3baf51g92yak1q8bamk' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='solution_group' ordinal='0' />
+            <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+            <column datatype='string' name='solution_name' ordinal='2' />
+            <column datatype='string' name='sector' ordinal='3' />
+            <column datatype='string' name='sub_sector' ordinal='4' />
+            <column datatype='string' name='sub_sector_category' ordinal='5' />
+            <column datatype='string' name='state' ordinal='6' />
+            <column datatype='string' name='food_type' ordinal='7' />
+            <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+            <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+            <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+            <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+            <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+            <column datatype='integer' name='jobs_created' ordinal='13' />
+            <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+            <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+            <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_group]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_group</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_priority_action_area</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_priority_action_area]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_priority_action_area</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_name]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_name</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector_category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector_category]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector_category</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>state</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>food_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[food_type]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>food_type</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_tons_diversion_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_tons_diversion_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_tons_diversion_potential</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtco2e_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtco2e_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtco2e_reduction_potential</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtch4_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtch4_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtch4_reduction_potential</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_gallons_water_savings_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_gallons_water_savings_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_gallons_water_savings_potential</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_meal_equivalents_diverted</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_meal_equivalents_diverted]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_meal_equivalents_diverted</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>jobs_created</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[jobs_created]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>jobs_created</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_cost</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_cost]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_cost</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_gross_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_gross_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_gross_financial_benefit</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_net_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_net_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_net_financial_benefit</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Annual Us Dollars Cost (copy)' datatype='real' name='[Annual Us Dollars Cost (copy)_221520812376911880]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='[annual_us_dollars_cost]' />
+      </column>
+      <column caption='On Pareto Frontier' datatype='boolean' name='[Calculation_221520812369510400]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([annual_tons_diversion_potential]) = [Calculation_221520812370993153]'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Running Max Diversion' datatype='real' name='[Calculation_221520812370993153]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_MAX(SUM([annual_tons_diversion_potential]))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Max Diversion by Cost' datatype='real' name='[Calculation_221520812374515718]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [annual_us_dollars_cost] :&#13;&#10;    MAX([annual_tons_diversion_potential])&#13;&#10;}' />
+      </column>
+      <column caption='Pareto Running Max' datatype='real' name='[Calculation_221520812374601735]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_MAX(SUM([Calculation_221520812374515718]))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' datatype='table' name='[__tableau_internal_object_id__].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtch4 Reduction Potential' datatype='real' name='[annual_100_year_mtch4_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtco2E Reduction Potential' datatype='real' name='[annual_100_year_mtco2e_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Gallons Water Savings Potential' datatype='real' name='[annual_gallons_water_savings_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Meal Equivalents Diverted' datatype='real' name='[annual_meal_equivalents_diverted]' role='measure' type='quantitative' />
+      <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+      <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='Annual Us Dollars Net Financial Benefit' datatype='real' name='[annual_us_dollars_net_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='Food Type' datatype='string' name='[food_type]' role='dimension' type='nominal' />
+      <column caption='Jobs Created' datatype='integer' name='[jobs_created]' role='measure' type='quantitative' />
+      <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+      <column caption='Solution Group' datatype='string' name='[solution_group]' role='dimension' type='nominal' />
+      <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+      <column caption='Solution Priority Action Area' datatype='string' name='[solution_priority_action_area]' role='dimension' type='nominal' />
+      <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='Sub Sector' datatype='string' name='[sub_sector]' role='dimension' type='nominal' />
+      <column caption='Sub Sector Category' datatype='string' name='[sub_sector_category]' role='dimension' type='nominal' />
+      <column-instance column='[__tableau_internal_object_id__].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Annual Us Dollars Cost (copy)_221520812376911880]' derivation='Sum' name='[sum:Annual Us Dollars Cost (copy)_221520812376911880:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_221520812374515718]' derivation='Sum' name='[sum:Calculation_221520812374515718:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_100_year_mtch4_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtch4_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_100_year_mtco2e_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtco2e_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_gallons_water_savings_potential]' derivation='Sum' name='[sum:annual_gallons_water_savings_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_meal_equivalents_diverted]' derivation='Sum' name='[sum:annual_meal_equivalents_diverted:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_net_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_net_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[jobs_created]' derivation='Sum' name='[sum:jobs_created:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_221520812370993153]' derivation='User' name='[usr:Calculation_221520812370993153:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Rows' />
+      </column-instance>
+      <column-instance column='[Calculation_221520812374601735]' derivation='User' name='[usr:Calculation_221520812374601735:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Rows' />
+      </column-instance>
+      <group caption='Tooltip (Solution Name)' hidden='true' name='[Tooltip (Solution Name)]' name-style='unqualified' user:auto-column='sheet_link' user:ui-vit-column='true'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[solution_name]' />
+        </groupfilter>
+      </group>
+      <group caption='Tooltip (State)' hidden='true' name='[Tooltip (State)]' name-style='unqualified' user:auto-column='sheet_link' user:ui-vit-column='true'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[state]' />
+        </groupfilter>
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#499894'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_100_year_mtch4_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[usr:Calculation_221520812374601735:qk]&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[__tableau_internal_object_id__].[cnt:ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE:qk]&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_100_year_mtco2e_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:Annual Us Dollars Cost (copy)_221520812376911880:qk]&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[usr:Calculation_221520812370993153:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:jobs_created:qk]&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_gallons_water_savings_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:Calculation_221520812374515718:qk]&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_meal_equivalents_diverted:qk]&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' id='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE'>
+            <properties context=''>
+              <relation connection='textscan.1k4038o0d3baf51g92yak1q8bamk' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='solution_group' ordinal='0' />
+                  <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+                  <column datatype='string' name='solution_name' ordinal='2' />
+                  <column datatype='string' name='sector' ordinal='3' />
+                  <column datatype='string' name='sub_sector' ordinal='4' />
+                  <column datatype='string' name='sub_sector_category' ordinal='5' />
+                  <column datatype='string' name='state' ordinal='6' />
+                  <column datatype='string' name='food_type' ordinal='7' />
+                  <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+                  <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+                  <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+                  <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+                  <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+                  <column datatype='integer' name='jobs_created' ordinal='13' />
+                  <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+                  <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+                  <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 3'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='federated.03nt4pi04sl6lj1arzlrw094pe08' />
+          </datasources>
+          <datasource-dependencies datasource='federated.03nt4pi04sl6lj1arzlrw094pe08'>
+            <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+            <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+            <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+            <column caption='Annual Us Dollars Net Financial Benefit' datatype='real' name='[annual_us_dollars_net_financial_benefit]' role='measure' type='quantitative' />
+            <column-instance column='[solution_name]' derivation='None' name='[none:solution_name:nk]' pivot='key' type='nominal' />
+            <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+            <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_net_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_net_financial_benefit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='width' field='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]' value='64' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]' />
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]' />
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Solution Name:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Annual Tons Diversion Potential:	</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]>]]></run>
+                <run>&#10;Annual US Dollars Cost: </run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]>]]></run>
+                <run>
+Annual Gross US Dollars Financial Benefit: </run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Annual Us Dollars Net Financial Benefit:	</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true'><![CDATA[<Sheet name="Sheet 4" maxwidth="300" maxheight="300" filter="<All Fields>">]]></run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='709' />
+                <format attr='maxwidth' value='709' />
+                <format attr='minheight' value='710' />
+                <format attr='maxheight' value='710' />
+                <format attr='aspect' value='0' />
+                <format attr='minwidth' value='709' />
+                <format attr='maxwidth' value='709' />
+                <format attr='minheight' value='710' />
+                <format attr='maxheight' value='710' />
+                <format attr='aspect' value='0' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]</rows>
+        <cols>[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]</cols>
+      </table>
+      <simple-id uuid='{4B4BE025-7D6A-4BF7-B6C8-09DE7A1C8563}' />
+    </worksheet>
+    <worksheet name='Sheet 4'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='federated.03nt4pi04sl6lj1arzlrw094pe08' />
+          </datasources>
+          <datasource-dependencies datasource='federated.03nt4pi04sl6lj1arzlrw094pe08'>
+            <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+            <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+            <column-instance column='[solution_name]' derivation='None' name='[none:solution_name:nk]' pivot='key' type='nominal' />
+            <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+            <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[Tooltip (Solution Name)]'>
+            <groupfilter function='level-members' level='[solution_name]' user:ui-action-filter='[Action - Sheet 4]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]'>
+            <groupfilter function='level-members' level='[none:solution_name:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]</column>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]</column>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[Tooltip (Solution Name)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.03nt4pi04sl6lj1arzlrw094pe08].[Multiple Values]</rows>
+        <cols>([federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk] / [federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names])</cols>
+      </table>
+      <simple-id uuid='{7BBFCE57-28C6-4546-89C6-5533D037A321}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Sheet 3'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:Calculation_221520812369510400:nk]</field>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]</field>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:Annual Us Dollars Cost (copy)_221520812376911880:ok]</field>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[usr:Calculation_221520812369510400:nk:1]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{367CEEB1-C5CE-47E9-973E-F2BBD850FE2A}' />
+    </window>
+    <window class='worksheet' name='Sheet 4'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='2' param='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]</field>
+            <field>[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{FC5AC067-A360-42FA-B14E-E5533CFE7D35}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Sheet 3' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='192' name='Sheet 4' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>
