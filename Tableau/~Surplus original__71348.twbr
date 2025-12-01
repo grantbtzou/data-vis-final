@@ -1,0 +1,2948 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.1003.1601                               -->
+<workbook original-version='18.1' source-build='2025.2.4 (20252.25.1003.1601)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MapboxVectorStylesAndLayers />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <VizInTooltipHideWorksheet />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='ReFED_US_State_Food_Surplus_Summary - Copy' inline='true' name='federated.1l4cpde16pndrm10wp6yl1x9oyxt' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='ReFED_US_State_Food_Surplus_Summary - Copy' name='textscan.1bo0mik13ebyvl1f1l4or0z9td0r'>
+            <connection class='textscan' directory='C:/Users/grant/UVA/Data Vis/data-vis-final/Tableau' filename='ReFED_US_State_Food_Surplus_Summary - Copy.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='textscan.1qz3pzc0q06gtk12u1lnl1iboqkm'>
+            <connection class='textscan' directory='C:/Users/grant/UVA/Data Vis/data-vis-final/Tableau' filename='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.1bo0mik13ebyvl1f1l4or0z9td0r' name='ReFED_US_State_Food_Surplus_Summary - Copy.csv' table='[ReFED_US_State_Food_Surplus_Summary - Copy#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='integer' name='year' ordinal='0' />
+              <column datatype='string' name='state' ordinal='1' />
+              <column datatype='string' name='sector' ordinal='2' />
+              <column datatype='string' name='sub_sector' ordinal='3' />
+              <column datatype='string' name='sub_sector_category' ordinal='4' />
+              <column datatype='string' name='food_type' ordinal='5' />
+              <column datatype='real' name='tons_surplus' ordinal='6' />
+              <column datatype='real' name='tons_supply' ordinal='7' />
+              <column datatype='real' name='us_dollars_surplus' ordinal='8' />
+              <column datatype='real' name='tons_waste' ordinal='9' />
+              <column datatype='real' name='tons_uneaten' ordinal='10' />
+              <column datatype='real' name='tons_inedible_parts' ordinal='11' />
+              <column datatype='real' name='tons_not_fit_for_human_consumption' ordinal='12' />
+              <column datatype='real' name='tons_donations' ordinal='13' />
+              <column datatype='real' name='tons_industrial_uses' ordinal='14' />
+              <column datatype='real' name='tons_animal_feed' ordinal='15' />
+              <column datatype='real' name='tons_anaerobic_digestion' ordinal='16' />
+              <column datatype='real' name='tons_composting' ordinal='17' />
+              <column datatype='real' name='tons_not_harvested' ordinal='18' />
+              <column datatype='real' name='tons_incineration' ordinal='19' />
+              <column datatype='real' name='tons_land_application' ordinal='20' />
+              <column datatype='real' name='tons_landfill' ordinal='21' />
+              <column datatype='real' name='tons_sewer' ordinal='22' />
+              <column datatype='real' name='tons_dumping' ordinal='23' />
+              <column datatype='real' name='surplus_upstream_100_year_mtco2e_footprint' ordinal='24' />
+              <column datatype='real' name='surplus_downstream_100_year_mtco2e_footprint' ordinal='25' />
+              <column datatype='real' name='surplus_total_100_year_mtco2e_footprint' ordinal='26' />
+              <column datatype='real' name='surplus_upstream_100_year_mtch4_footprint' ordinal='27' />
+              <column datatype='real' name='surplus_downstream_100_year_mtch4_footprint' ordinal='28' />
+              <column datatype='real' name='surplus_total_100_year_mtch4_footprint' ordinal='29' />
+              <column datatype='real' name='gallons_water_footprint' ordinal='30' />
+              <column datatype='real' name='meals_wasted' ordinal='31' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1qz3pzc0q06gtk12u1lnl1iboqkm' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='solution_group' ordinal='0' />
+              <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+              <column datatype='string' name='solution_name' ordinal='2' />
+              <column datatype='string' name='sector' ordinal='3' />
+              <column datatype='string' name='sub_sector' ordinal='4' />
+              <column datatype='string' name='sub_sector_category' ordinal='5' />
+              <column datatype='string' name='state' ordinal='6' />
+              <column datatype='string' name='food_type' ordinal='7' />
+              <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+              <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+              <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+              <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+              <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+              <column datatype='integer' name='jobs_created' ordinal='13' />
+              <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+              <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+              <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[annual_100_year_mtch4_reduction_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_100_year_mtch4_reduction_potential]' />
+          <map key='[annual_100_year_mtco2e_reduction_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_100_year_mtco2e_reduction_potential]' />
+          <map key='[annual_gallons_water_savings_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_gallons_water_savings_potential]' />
+          <map key='[annual_meal_equivalents_diverted]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_meal_equivalents_diverted]' />
+          <map key='[annual_tons_diversion_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_tons_diversion_potential]' />
+          <map key='[annual_us_dollars_cost]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_us_dollars_cost]' />
+          <map key='[annual_us_dollars_gross_financial_benefit]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_us_dollars_gross_financial_benefit]' />
+          <map key='[annual_us_dollars_net_financial_benefit]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[annual_us_dollars_net_financial_benefit]' />
+          <map key='[food_type (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[food_type]' />
+          <map key='[food_type]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[food_type]' />
+          <map key='[gallons_water_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[gallons_water_footprint]' />
+          <map key='[jobs_created]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[jobs_created]' />
+          <map key='[meals_wasted]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[meals_wasted]' />
+          <map key='[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[sector]' />
+          <map key='[sector]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[sector]' />
+          <map key='[solution_group]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[solution_group]' />
+          <map key='[solution_name]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[solution_name]' />
+          <map key='[solution_priority_action_area]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[solution_priority_action_area]' />
+          <map key='[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[state]' />
+          <map key='[state]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[state]' />
+          <map key='[sub_sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[sub_sector]' />
+          <map key='[sub_sector]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[sub_sector]' />
+          <map key='[sub_sector_category (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv].[sub_sector_category]' />
+          <map key='[sub_sector_category]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[sub_sector_category]' />
+          <map key='[surplus_downstream_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_downstream_100_year_mtch4_footprint]' />
+          <map key='[surplus_downstream_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_downstream_100_year_mtco2e_footprint]' />
+          <map key='[surplus_total_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_total_100_year_mtch4_footprint]' />
+          <map key='[surplus_total_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_total_100_year_mtco2e_footprint]' />
+          <map key='[surplus_upstream_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_upstream_100_year_mtch4_footprint]' />
+          <map key='[surplus_upstream_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[surplus_upstream_100_year_mtco2e_footprint]' />
+          <map key='[tons_anaerobic_digestion]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_anaerobic_digestion]' />
+          <map key='[tons_animal_feed]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_animal_feed]' />
+          <map key='[tons_composting]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_composting]' />
+          <map key='[tons_donations]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_donations]' />
+          <map key='[tons_dumping]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_dumping]' />
+          <map key='[tons_incineration]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_incineration]' />
+          <map key='[tons_industrial_uses]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_industrial_uses]' />
+          <map key='[tons_inedible_parts]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_inedible_parts]' />
+          <map key='[tons_land_application]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_land_application]' />
+          <map key='[tons_landfill]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_landfill]' />
+          <map key='[tons_not_fit_for_human_consumption]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_not_fit_for_human_consumption]' />
+          <map key='[tons_not_harvested]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_not_harvested]' />
+          <map key='[tons_sewer]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_sewer]' />
+          <map key='[tons_supply]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_supply]' />
+          <map key='[tons_surplus]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_surplus]' />
+          <map key='[tons_uneaten]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_uneaten]' />
+          <map key='[tons_waste]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[tons_waste]' />
+          <map key='[us_dollars_surplus]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[us_dollars_surplus]' />
+          <map key='[year]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv].[year]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[year]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>year</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>state</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>sub_sector</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector_category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector_category]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>sub_sector_category</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>food_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[food_type]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>food_type</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_surplus</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_surplus]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_surplus</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_supply</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_supply]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_supply</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>us_dollars_surplus</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[us_dollars_surplus]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>us_dollars_surplus</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_waste</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_waste]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_waste</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_uneaten</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_uneaten]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_uneaten</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_inedible_parts</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_inedible_parts]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_inedible_parts</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_not_fit_for_human_consumption</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_not_fit_for_human_consumption]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_not_fit_for_human_consumption</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_donations</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_donations]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_donations</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_industrial_uses</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_industrial_uses]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_industrial_uses</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_animal_feed</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_animal_feed]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_animal_feed</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_anaerobic_digestion</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_anaerobic_digestion]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_anaerobic_digestion</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_composting</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_composting]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_composting</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_not_harvested</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_not_harvested]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_not_harvested</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_incineration</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_incineration]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_incineration</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_land_application</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_land_application]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_land_application</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_landfill</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_landfill]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_landfill</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_sewer</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_sewer]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_sewer</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tons_dumping</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[tons_dumping]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>tons_dumping</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_upstream_100_year_mtco2e_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_upstream_100_year_mtco2e_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_upstream_100_year_mtco2e_footprint</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_downstream_100_year_mtco2e_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_downstream_100_year_mtco2e_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_downstream_100_year_mtco2e_footprint</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_total_100_year_mtco2e_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_total_100_year_mtco2e_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_total_100_year_mtco2e_footprint</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_upstream_100_year_mtch4_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_upstream_100_year_mtch4_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_upstream_100_year_mtch4_footprint</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_downstream_100_year_mtch4_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_downstream_100_year_mtch4_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_downstream_100_year_mtch4_footprint</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>surplus_total_100_year_mtch4_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[surplus_total_100_year_mtch4_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>surplus_total_100_year_mtch4_footprint</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>gallons_water_footprint</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gallons_water_footprint]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>gallons_water_footprint</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>meals_wasted</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[meals_wasted]</local-name>
+            <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv]</parent-name>
+            <remote-alias>meals_wasted</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_group]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_group</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_priority_action_area</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_priority_action_area]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_priority_action_area</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_name]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_name</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector_category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector_category (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector_category</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>state</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>food_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[food_type (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>food_type</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_tons_diversion_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_tons_diversion_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_tons_diversion_potential</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtco2e_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtco2e_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtco2e_reduction_potential</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtch4_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtch4_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtch4_reduction_potential</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_gallons_water_savings_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_gallons_water_savings_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_gallons_water_savings_potential</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_meal_equivalents_diverted</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_meal_equivalents_diverted]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_meal_equivalents_diverted</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>jobs_created</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[jobs_created]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>jobs_created</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_cost</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_cost]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_cost</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_gross_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_gross_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_gross_financial_benefit</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_net_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_net_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_net_financial_benefit</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' datatype='table' name='[__tableau_internal_object_id__].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]' role='measure' type='quantitative' />
+      <column caption='ReFED_US_State_Food_Surplus_Summary - Copy.csv' datatype='table' name='[__tableau_internal_object_id__].[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtch4 Reduction Potential' datatype='real' name='[annual_100_year_mtch4_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtco2E Reduction Potential' datatype='real' name='[annual_100_year_mtco2e_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Gallons Water Savings Potential' datatype='real' name='[annual_gallons_water_savings_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Meal Equivalents Diverted' datatype='real' name='[annual_meal_equivalents_diverted]' role='measure' type='quantitative' />
+      <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Us Dollars Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+      <column caption='Annual Us Dollars Gross Financial Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='Annual Us Dollars Net Financial Benefit' datatype='real' name='[annual_us_dollars_net_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='food type (ReFED US Food Waste Solutions Detail - Copy.csv)' datatype='string' name='[food_type (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' role='dimension' type='nominal' />
+      <column caption='Food Type' datatype='string' name='[food_type]' role='dimension' type='nominal' />
+      <column caption='Gallons Water Footprint' datatype='real' name='[gallons_water_footprint]' role='measure' type='quantitative' />
+      <column caption='Jobs Created' datatype='integer' name='[jobs_created]' role='measure' type='quantitative' />
+      <column caption='Meals Wasted' datatype='real' name='[meals_wasted]' role='measure' type='quantitative' />
+      <column caption='sector (ReFED US Food Waste Solutions Detail - Copy.csv)' datatype='string' name='[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' role='dimension' type='nominal' />
+      <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+      <column caption='Solution Group' datatype='string' name='[solution_group]' role='dimension' type='nominal' />
+      <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+      <column caption='Solution Priority Action Area' datatype='string' name='[solution_priority_action_area]' role='dimension' type='nominal' />
+      <column caption='state (ReFED US Food Waste Solutions Detail - Copy.csv)' datatype='string' name='[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='sub sector (ReFED US Food Waste Solutions Detail - Copy.csv)' datatype='string' name='[sub_sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' role='dimension' type='nominal' />
+      <column caption='Sub Sector' datatype='string' name='[sub_sector]' role='dimension' type='nominal' />
+      <column caption='sub sector category (ReFED US Food Waste Solutions Detail - Copy.csv)' datatype='string' name='[sub_sector_category (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' role='dimension' type='nominal' />
+      <column caption='Sub Sector Category' datatype='string' name='[sub_sector_category]' role='dimension' type='nominal' />
+      <column caption='Surplus Downstream 100 Year Mtch4 Footprint' datatype='real' name='[surplus_downstream_100_year_mtch4_footprint]' role='measure' type='quantitative' />
+      <column caption='Surplus Downstream 100 Year Mtco2E Footprint' datatype='real' name='[surplus_downstream_100_year_mtco2e_footprint]' role='measure' type='quantitative' />
+      <column caption='Surplus Total 100 Year Mtch4 Footprint' datatype='real' name='[surplus_total_100_year_mtch4_footprint]' role='measure' type='quantitative' />
+      <column caption='Surplus Total 100 Year Mtco2E Footprint' datatype='real' name='[surplus_total_100_year_mtco2e_footprint]' role='measure' type='quantitative' />
+      <column caption='Surplus Upstream 100 Year Mtch4 Footprint' datatype='real' name='[surplus_upstream_100_year_mtch4_footprint]' role='measure' type='quantitative' />
+      <column caption='Surplus Upstream 100 Year Mtco2E Footprint' datatype='real' name='[surplus_upstream_100_year_mtco2e_footprint]' role='measure' type='quantitative' />
+      <column caption='Tons Anaerobic Digestion' datatype='real' name='[tons_anaerobic_digestion]' role='measure' type='quantitative' />
+      <column caption='Tons Animal Feed' datatype='real' name='[tons_animal_feed]' role='measure' type='quantitative' />
+      <column caption='Tons Composting' datatype='real' name='[tons_composting]' role='measure' type='quantitative' />
+      <column caption='Tons Donations' datatype='real' name='[tons_donations]' role='measure' type='quantitative' />
+      <column caption='Tons Dumping' datatype='real' name='[tons_dumping]' role='measure' type='quantitative' />
+      <column caption='Tons Incineration' datatype='real' name='[tons_incineration]' role='measure' type='quantitative' />
+      <column caption='Tons Industrial Uses' datatype='real' name='[tons_industrial_uses]' role='measure' type='quantitative' />
+      <column caption='Tons Inedible Parts' datatype='real' name='[tons_inedible_parts]' role='measure' type='quantitative' />
+      <column caption='Tons Land Application' datatype='real' name='[tons_land_application]' role='measure' type='quantitative' />
+      <column caption='Tons Landfill' datatype='real' name='[tons_landfill]' role='measure' type='quantitative' />
+      <column caption='Tons Not Fit For Human Consumption' datatype='real' name='[tons_not_fit_for_human_consumption]' role='measure' type='quantitative' />
+      <column caption='Tons Not Harvested' datatype='real' name='[tons_not_harvested]' role='measure' type='quantitative' />
+      <column caption='Tons Sewer' datatype='real' name='[tons_sewer]' role='measure' type='quantitative' />
+      <column caption='Tons Supply' datatype='real' name='[tons_supply]' role='measure' type='quantitative' />
+      <column caption='Tons Surplus' datatype='real' name='[tons_surplus]' role='measure' type='quantitative' />
+      <column caption='Tons Uneaten' datatype='real' name='[tons_uneaten]' role='measure' type='quantitative' />
+      <column caption='Tons Waste' datatype='real' name='[tons_waste]' role='measure' type='quantitative' />
+      <column caption='Us Dollars Surplus' datatype='real' name='[us_dollars_surplus]' role='measure' type='quantitative' />
+      <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+      <column-instance column='[annual_100_year_mtch4_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtch4_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_100_year_mtco2e_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtco2e_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_gallons_water_savings_potential]' derivation='Sum' name='[sum:annual_gallons_water_savings_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_meal_equivalents_diverted]' derivation='Sum' name='[sum:annual_meal_equivalents_diverted:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_net_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_net_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[gallons_water_footprint]' derivation='Sum' name='[sum:gallons_water_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[jobs_created]' derivation='Sum' name='[sum:jobs_created:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[meals_wasted]' derivation='Sum' name='[sum:meals_wasted:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_downstream_100_year_mtch4_footprint]' derivation='Sum' name='[sum:surplus_downstream_100_year_mtch4_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_downstream_100_year_mtco2e_footprint]' derivation='Sum' name='[sum:surplus_downstream_100_year_mtco2e_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_total_100_year_mtch4_footprint]' derivation='Sum' name='[sum:surplus_total_100_year_mtch4_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_total_100_year_mtco2e_footprint]' derivation='Sum' name='[sum:surplus_total_100_year_mtco2e_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_upstream_100_year_mtch4_footprint]' derivation='Sum' name='[sum:surplus_upstream_100_year_mtch4_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[surplus_upstream_100_year_mtco2e_footprint]' derivation='Sum' name='[sum:surplus_upstream_100_year_mtco2e_footprint:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_anaerobic_digestion]' derivation='Sum' name='[sum:tons_anaerobic_digestion:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_animal_feed]' derivation='Sum' name='[sum:tons_animal_feed:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_composting]' derivation='Sum' name='[sum:tons_composting:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_donations]' derivation='Sum' name='[sum:tons_donations:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_dumping]' derivation='Sum' name='[sum:tons_dumping:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_incineration]' derivation='Sum' name='[sum:tons_incineration:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_industrial_uses]' derivation='Sum' name='[sum:tons_industrial_uses:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_inedible_parts]' derivation='Sum' name='[sum:tons_inedible_parts:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_land_application]' derivation='Sum' name='[sum:tons_land_application:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_landfill]' derivation='Sum' name='[sum:tons_landfill:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_not_fit_for_human_consumption]' derivation='Sum' name='[sum:tons_not_fit_for_human_consumption:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_not_harvested]' derivation='Sum' name='[sum:tons_not_harvested:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_sewer]' derivation='Sum' name='[sum:tons_sewer:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_supply]' derivation='Sum' name='[sum:tons_supply:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_surplus]' derivation='Sum' name='[sum:tons_surplus:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_uneaten]' derivation='Sum' name='[sum:tons_uneaten:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[tons_waste]' derivation='Sum' name='[sum:tons_waste:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[us_dollars_surplus]' derivation='Sum' name='[sum:us_dollars_surplus:qk]' pivot='key' type='quantitative' />
+      <group caption='Action (State)' hidden='true' name='[Action (State)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[state]' />
+        </groupfilter>
+      </group>
+      <group caption='Tooltip (State)' hidden='true' name='[Tooltip (State)]' name-style='unqualified' user:auto-column='sheet_link' user:ui-vit-column='true'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[state]' />
+        </groupfilter>
+      </group>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/grant/UVA/Data Vis/data-vis-final/Tableau/ReFED_US_State_Food_Surplus_Summary - Copy.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/27/2025 01:55:32 AM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721' table='[Extract].[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]' type='table' />
+            <relation name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3' table='[Extract].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]' type='table' />
+          </relation>
+          <cols>
+            <map key='[annual_100_year_mtch4_reduction_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_100_year_mtch4_reduction_potential]' />
+            <map key='[annual_100_year_mtco2e_reduction_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_100_year_mtco2e_reduction_potential]' />
+            <map key='[annual_gallons_water_savings_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_gallons_water_savings_potential]' />
+            <map key='[annual_meal_equivalents_diverted]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_meal_equivalents_diverted]' />
+            <map key='[annual_tons_diversion_potential]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_tons_diversion_potential]' />
+            <map key='[annual_us_dollars_cost]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_us_dollars_cost]' />
+            <map key='[annual_us_dollars_gross_financial_benefit]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_us_dollars_gross_financial_benefit]' />
+            <map key='[annual_us_dollars_net_financial_benefit]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[annual_us_dollars_net_financial_benefit]' />
+            <map key='[food_type (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[food_type]' />
+            <map key='[food_type]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[food_type]' />
+            <map key='[gallons_water_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[gallons_water_footprint]' />
+            <map key='[jobs_created]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[jobs_created]' />
+            <map key='[meals_wasted]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[meals_wasted]' />
+            <map key='[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[sector]' />
+            <map key='[sector]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[sector]' />
+            <map key='[solution_group]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[solution_group]' />
+            <map key='[solution_name]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[solution_name]' />
+            <map key='[solution_priority_action_area]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[solution_priority_action_area]' />
+            <map key='[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[state]' />
+            <map key='[state]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[state]' />
+            <map key='[sub_sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[sub_sector]' />
+            <map key='[sub_sector]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[sub_sector]' />
+            <map key='[sub_sector_category (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' value='[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3].[sub_sector_category]' />
+            <map key='[sub_sector_category]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[sub_sector_category]' />
+            <map key='[surplus_downstream_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_downstream_100_year_mtch4_footprint]' />
+            <map key='[surplus_downstream_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_downstream_100_year_mtco2e_footprint]' />
+            <map key='[surplus_total_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_total_100_year_mtch4_footprint]' />
+            <map key='[surplus_total_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_total_100_year_mtco2e_footprint]' />
+            <map key='[surplus_upstream_100_year_mtch4_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_upstream_100_year_mtch4_footprint]' />
+            <map key='[surplus_upstream_100_year_mtco2e_footprint]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[surplus_upstream_100_year_mtco2e_footprint]' />
+            <map key='[tons_anaerobic_digestion]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_anaerobic_digestion]' />
+            <map key='[tons_animal_feed]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_animal_feed]' />
+            <map key='[tons_composting]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_composting]' />
+            <map key='[tons_donations]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_donations]' />
+            <map key='[tons_dumping]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_dumping]' />
+            <map key='[tons_incineration]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_incineration]' />
+            <map key='[tons_industrial_uses]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_industrial_uses]' />
+            <map key='[tons_inedible_parts]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_inedible_parts]' />
+            <map key='[tons_land_application]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_land_application]' />
+            <map key='[tons_landfill]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_landfill]' />
+            <map key='[tons_not_fit_for_human_consumption]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_not_fit_for_human_consumption]' />
+            <map key='[tons_not_harvested]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_not_harvested]' />
+            <map key='[tons_sewer]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_sewer]' />
+            <map key='[tons_supply]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_supply]' />
+            <map key='[tons_surplus]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_surplus]' />
+            <map key='[tons_uneaten]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_uneaten]' />
+            <map key='[tons_waste]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[tons_waste]' />
+            <map key='[us_dollars_surplus]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[us_dollars_surplus]' />
+            <map key='[year]' value='[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721].[year]' />
+          </cols>
+          <refresh>
+            <refresh-event add-from-file-path='ReFED_US_State_Food_Surplus_Summary - Copy' increment-value='%null%' refresh-type='create' rows-inserted='389168' timestamp-start='2025-11-27 01:55:27.099' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[year]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>year</remote-alias>
+              <ordinal>0</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>state</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[state]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>state</remote-alias>
+              <ordinal>1</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>50</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sector]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>sector</remote-alias>
+              <ordinal>2</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>sub_sector</remote-alias>
+              <ordinal>3</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector_category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector_category]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>sub_sector_category</remote-alias>
+              <ordinal>4</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>31</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>food_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[food_type]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>food_type</remote-alias>
+              <ordinal>5</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_surplus</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_surplus]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_surplus</remote-alias>
+              <ordinal>6</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_supply</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_supply]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_supply</remote-alias>
+              <ordinal>7</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>169233</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>us_dollars_surplus</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[us_dollars_surplus]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>us_dollars_surplus</remote-alias>
+              <ordinal>8</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_waste</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_waste]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_waste</remote-alias>
+              <ordinal>9</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182591</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_uneaten</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_uneaten]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_uneaten</remote-alias>
+              <ordinal>10</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_inedible_parts</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_inedible_parts]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_inedible_parts</remote-alias>
+              <ordinal>11</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>177641</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_not_fit_for_human_consumption</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_not_fit_for_human_consumption]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_not_fit_for_human_consumption</remote-alias>
+              <ordinal>12</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>166702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_donations</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_donations]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_donations</remote-alias>
+              <ordinal>13</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>178778</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_industrial_uses</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_industrial_uses]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_industrial_uses</remote-alias>
+              <ordinal>14</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8300</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_animal_feed</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_animal_feed]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_animal_feed</remote-alias>
+              <ordinal>15</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>170000</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_anaerobic_digestion</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_anaerobic_digestion]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_anaerobic_digestion</remote-alias>
+              <ordinal>16</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>161138</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_composting</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_composting]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_composting</remote-alias>
+              <ordinal>17</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182035</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_not_harvested</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_not_harvested]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_not_harvested</remote-alias>
+              <ordinal>18</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>412</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_incineration</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_incineration]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_incineration</remote-alias>
+              <ordinal>19</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>111834</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_land_application</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_land_application]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_land_application</remote-alias>
+              <ordinal>20</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>10200</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_landfill</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_landfill]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_landfill</remote-alias>
+              <ordinal>21</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182369</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_sewer</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_sewer]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_sewer</remote-alias>
+              <ordinal>22</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>17029</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>tons_dumping</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[tons_dumping]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>tons_dumping</remote-alias>
+              <ordinal>23</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>77</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_upstream_100_year_mtco2e_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_upstream_100_year_mtco2e_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_upstream_100_year_mtco2e_footprint</remote-alias>
+              <ordinal>24</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_downstream_100_year_mtco2e_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_downstream_100_year_mtco2e_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_downstream_100_year_mtco2e_footprint</remote-alias>
+              <ordinal>25</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_total_100_year_mtco2e_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_total_100_year_mtco2e_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_total_100_year_mtco2e_footprint</remote-alias>
+              <ordinal>26</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_upstream_100_year_mtch4_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_upstream_100_year_mtch4_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_upstream_100_year_mtch4_footprint</remote-alias>
+              <ordinal>27</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_downstream_100_year_mtch4_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_downstream_100_year_mtch4_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_downstream_100_year_mtch4_footprint</remote-alias>
+              <ordinal>28</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182480</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>surplus_total_100_year_mtch4_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[surplus_total_100_year_mtch4_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>surplus_total_100_year_mtch4_footprint</remote-alias>
+              <ordinal>29</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>gallons_water_footprint</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[gallons_water_footprint]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>gallons_water_footprint</remote-alias>
+              <ordinal>30</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>meals_wasted</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[meals_wasted]</local-name>
+              <parent-name>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</parent-name>
+              <remote-alias>meals_wasted</remote-alias>
+              <ordinal>31</ordinal>
+              <family>ReFED_US_State_Food_Surplus_Summary - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>182702</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>solution_group</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_group]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>solution_group</remote-alias>
+              <ordinal>32</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>solution_priority_action_area</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_priority_action_area]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>solution_priority_action_area</remote-alias>
+              <ordinal>33</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>solution_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_name]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>solution_name</remote-alias>
+              <ordinal>34</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>135</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>sector</remote-alias>
+              <ordinal>35</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>sub_sector</remote-alias>
+              <ordinal>36</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector_category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector_category (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>sub_sector_category</remote-alias>
+              <ordinal>37</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>31</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>state</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>state</remote-alias>
+              <ordinal>38</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>50</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>food_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[food_type (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>food_type</remote-alias>
+              <ordinal>39</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_tons_diversion_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_tons_diversion_potential]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_tons_diversion_potential</remote-alias>
+              <ordinal>40</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_100_year_mtco2e_reduction_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_100_year_mtco2e_reduction_potential]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_100_year_mtco2e_reduction_potential</remote-alias>
+              <ordinal>41</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_100_year_mtch4_reduction_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_100_year_mtch4_reduction_potential]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_100_year_mtch4_reduction_potential</remote-alias>
+              <ordinal>42</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_gallons_water_savings_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_gallons_water_savings_potential]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_gallons_water_savings_potential</remote-alias>
+              <ordinal>43</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>144182</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_meal_equivalents_diverted</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_meal_equivalents_diverted]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_meal_equivalents_diverted</remote-alias>
+              <ordinal>44</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>144182</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>jobs_created</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[jobs_created]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>jobs_created</remote-alias>
+              <ordinal>45</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_cost</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_cost]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_us_dollars_cost</remote-alias>
+              <ordinal>46</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>176470</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_gross_financial_benefit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_gross_financial_benefit]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_us_dollars_gross_financial_benefit</remote-alias>
+              <ordinal>47</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>176470</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_net_financial_benefit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_net_financial_benefit]</local-name>
+              <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</parent-name>
+              <remote-alias>annual_us_dollars_net_financial_benefit</remote-alias>
+              <ordinal>48</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>176470</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#499894'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[__tableau_internal_object_id__].[cnt:ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_7AB21016360A4A38889628DE50A30B32:qk]&quot;</bucket>
+            </map>
+            <map to='#499894'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_dumping:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_100_year_mtch4_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_animal_feed:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_tons_diversion_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_incineration:qk]&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_waste:qk]&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:meals_wasted:qk]&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[__tableau_internal_object_id__].[cnt:ReFED_US_State_Food_Surplus_Summary - Copy.csv_A67702BC1E6D4BB2A4DFE3BA9815A7CC:qk]&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_us_dollars_cost:qk]&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_land_application:qk]&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_upstream_100_year_mtco2e_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#9d7660'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_donations:qk]&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_100_year_mtco2e_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_total_100_year_mtco2e_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_inedible_parts:qk]&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_us_dollars_gross_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_landfill:qk]&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_downstream_100_year_mtch4_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_supply:qk]&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_downstream_100_year_mtco2e_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:us_dollars_surplus:qk]&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_upstream_100_year_mtch4_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#d4a6c8'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_not_fit_for_human_consumption:qk]&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_anaerobic_digestion:qk]&quot;</bucket>
+            </map>
+            <map to='#d7b5a6'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_industrial_uses:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:gallons_water_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_us_dollars_net_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_sewer:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_gallons_water_savings_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_composting:qk]&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:surplus_total_100_year_mtch4_footprint:qk]&quot;</bucket>
+            </map>
+            <map to='#fabfd2'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_uneaten:qk]&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:jobs_created:qk]&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_meal_equivalents_diverted:qk]&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_not_harvested:qk]&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' id='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3'>
+            <properties context=''>
+              <relation connection='textscan.1qz3pzc0q06gtk12u1lnl1iboqkm' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='solution_group' ordinal='0' />
+                  <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+                  <column datatype='string' name='solution_name' ordinal='2' />
+                  <column datatype='string' name='sector' ordinal='3' />
+                  <column datatype='string' name='sub_sector' ordinal='4' />
+                  <column datatype='string' name='sub_sector_category' ordinal='5' />
+                  <column datatype='string' name='state' ordinal='6' />
+                  <column datatype='string' name='food_type' ordinal='7' />
+                  <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+                  <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+                  <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+                  <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+                  <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+                  <column datatype='integer' name='jobs_created' ordinal='13' />
+                  <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+                  <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+                  <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3' table='[Extract].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3]' type='table' />
+            </properties>
+          </object>
+          <object caption='ReFED_US_State_Food_Surplus_Summary - Copy.csv' id='ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721'>
+            <properties context=''>
+              <relation connection='textscan.1bo0mik13ebyvl1f1l4or0z9td0r' name='ReFED_US_State_Food_Surplus_Summary - Copy.csv' table='[ReFED_US_State_Food_Surplus_Summary - Copy#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='year' ordinal='0' />
+                  <column datatype='string' name='state' ordinal='1' />
+                  <column datatype='string' name='sector' ordinal='2' />
+                  <column datatype='string' name='sub_sector' ordinal='3' />
+                  <column datatype='string' name='sub_sector_category' ordinal='4' />
+                  <column datatype='string' name='food_type' ordinal='5' />
+                  <column datatype='real' name='tons_surplus' ordinal='6' />
+                  <column datatype='real' name='tons_supply' ordinal='7' />
+                  <column datatype='real' name='us_dollars_surplus' ordinal='8' />
+                  <column datatype='real' name='tons_waste' ordinal='9' />
+                  <column datatype='real' name='tons_uneaten' ordinal='10' />
+                  <column datatype='real' name='tons_inedible_parts' ordinal='11' />
+                  <column datatype='real' name='tons_not_fit_for_human_consumption' ordinal='12' />
+                  <column datatype='real' name='tons_donations' ordinal='13' />
+                  <column datatype='real' name='tons_industrial_uses' ordinal='14' />
+                  <column datatype='real' name='tons_animal_feed' ordinal='15' />
+                  <column datatype='real' name='tons_anaerobic_digestion' ordinal='16' />
+                  <column datatype='real' name='tons_composting' ordinal='17' />
+                  <column datatype='real' name='tons_not_harvested' ordinal='18' />
+                  <column datatype='real' name='tons_incineration' ordinal='19' />
+                  <column datatype='real' name='tons_land_application' ordinal='20' />
+                  <column datatype='real' name='tons_landfill' ordinal='21' />
+                  <column datatype='real' name='tons_sewer' ordinal='22' />
+                  <column datatype='real' name='tons_dumping' ordinal='23' />
+                  <column datatype='real' name='surplus_upstream_100_year_mtco2e_footprint' ordinal='24' />
+                  <column datatype='real' name='surplus_downstream_100_year_mtco2e_footprint' ordinal='25' />
+                  <column datatype='real' name='surplus_total_100_year_mtco2e_footprint' ordinal='26' />
+                  <column datatype='real' name='surplus_upstream_100_year_mtch4_footprint' ordinal='27' />
+                  <column datatype='real' name='surplus_downstream_100_year_mtch4_footprint' ordinal='28' />
+                  <column datatype='real' name='surplus_total_100_year_mtch4_footprint' ordinal='29' />
+                  <column datatype='real' name='gallons_water_footprint' ordinal='30' />
+                  <column datatype='real' name='meals_wasted' ordinal='31' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721' table='[Extract].[ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='AND'>
+              <expression op='='>
+                <expression op='[sector]' />
+                <expression op='[sector (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' />
+              </expression>
+              <expression op='='>
+                <expression op='[state]' />
+                <expression op='[state (ReFED_US_Food_Waste_Solutions_Detail - Copy.csv)]' />
+              </expression>
+            </expression>
+            <first-end-point object-id='ReFED_US_State_Food_Surplus_Summary - Copy.csv_91F43EE02597400199A22233634B8721' />
+            <second-end-point object-id='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_D7FFA308C70F4707B1916BDD1BD625D3' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+    <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' inline='true' name='federated.03nt4pi04sl6lj1arzlrw094pe08' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='textscan.1k4038o0d3baf51g92yak1q8bamk'>
+            <connection class='textscan' directory='C:/Users/grant/UVA/Data Vis/data-vis-final/Tableau' filename='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1k4038o0d3baf51g92yak1q8bamk' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='solution_group' ordinal='0' />
+            <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+            <column datatype='string' name='solution_name' ordinal='2' />
+            <column datatype='string' name='sector' ordinal='3' />
+            <column datatype='string' name='sub_sector' ordinal='4' />
+            <column datatype='string' name='sub_sector_category' ordinal='5' />
+            <column datatype='string' name='state' ordinal='6' />
+            <column datatype='string' name='food_type' ordinal='7' />
+            <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+            <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+            <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+            <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+            <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+            <column datatype='integer' name='jobs_created' ordinal='13' />
+            <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+            <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+            <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_group]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_group</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_priority_action_area</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_priority_action_area]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_priority_action_area</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>solution_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[solution_name]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>solution_name</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sector]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sector</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_sector_category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_sector_category]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>sub_sector_category</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[state]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>state</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>food_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[food_type]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>food_type</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_tons_diversion_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_tons_diversion_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_tons_diversion_potential</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtco2e_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtco2e_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtco2e_reduction_potential</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_100_year_mtch4_reduction_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_100_year_mtch4_reduction_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_100_year_mtch4_reduction_potential</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_gallons_water_savings_potential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_gallons_water_savings_potential]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_gallons_water_savings_potential</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_meal_equivalents_diverted</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_meal_equivalents_diverted]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_meal_equivalents_diverted</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>jobs_created</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[jobs_created]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>jobs_created</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_cost</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_cost]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_cost</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_gross_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_gross_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_gross_financial_benefit</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_us_dollars_net_financial_benefit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_us_dollars_net_financial_benefit]</local-name>
+            <parent-name>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv]</parent-name>
+            <remote-alias>annual_us_dollars_net_financial_benefit</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Annual Us Dollars Cost (copy)' datatype='real' name='[Annual Us Dollars Cost (copy)_221520812376911880]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='[annual_us_dollars_cost]' />
+      </column>
+      <column caption='On Pareto Frontier' datatype='boolean' name='[Calculation_221520812369510400]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([annual_tons_diversion_potential]) = [Calculation_221520812370993153]'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Running Max Diversion' datatype='real' name='[Calculation_221520812370993153]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_MAX(SUM([annual_tons_diversion_potential]))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Max Diversion by Cost' datatype='real' name='[Calculation_221520812374515718]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [annual_us_dollars_cost] :&#13;&#10;    MAX([annual_tons_diversion_potential])&#13;&#10;}' />
+      </column>
+      <column caption='Pareto Running Max' datatype='real' name='[Calculation_221520812374601735]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_MAX(SUM([Calculation_221520812374515718]))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' datatype='table' name='[__tableau_internal_object_id__].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtch4 Reduction Potential' datatype='real' name='[annual_100_year_mtch4_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual 100 Year Mtco2E Reduction Potential' datatype='real' name='[annual_100_year_mtco2e_reduction_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Gallons Water Savings Potential' datatype='real' name='[annual_gallons_water_savings_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Meal Equivalents Diverted' datatype='real' name='[annual_meal_equivalents_diverted]' role='measure' type='quantitative' />
+      <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+      <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+      <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='Annual Us Dollars Net Financial Benefit' datatype='real' name='[annual_us_dollars_net_financial_benefit]' role='measure' type='quantitative' />
+      <column caption='Food Type' datatype='string' name='[food_type]' role='dimension' type='nominal' />
+      <column caption='Jobs Created' datatype='integer' name='[jobs_created]' role='measure' type='quantitative' />
+      <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+      <column caption='Solution Group' datatype='string' name='[solution_group]' role='dimension' type='nominal' />
+      <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+      <column caption='Solution Priority Action Area' datatype='string' name='[solution_priority_action_area]' role='dimension' type='nominal' />
+      <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='Sub Sector' datatype='string' name='[sub_sector]' role='dimension' type='nominal' />
+      <column caption='Sub Sector Category' datatype='string' name='[sub_sector_category]' role='dimension' type='nominal' />
+      <column-instance column='[__tableau_internal_object_id__].[ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Annual Us Dollars Cost (copy)_221520812376911880]' derivation='Sum' name='[sum:Annual Us Dollars Cost (copy)_221520812376911880:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_221520812374515718]' derivation='Sum' name='[sum:Calculation_221520812374515718:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_100_year_mtch4_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtch4_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_100_year_mtco2e_reduction_potential]' derivation='Sum' name='[sum:annual_100_year_mtco2e_reduction_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_gallons_water_savings_potential]' derivation='Sum' name='[sum:annual_gallons_water_savings_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_meal_equivalents_diverted]' derivation='Sum' name='[sum:annual_meal_equivalents_diverted:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[annual_us_dollars_net_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_net_financial_benefit:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[jobs_created]' derivation='Sum' name='[sum:jobs_created:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_221520812370993153]' derivation='User' name='[usr:Calculation_221520812370993153:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Rows' />
+      </column-instance>
+      <column-instance column='[Calculation_221520812374601735]' derivation='User' name='[usr:Calculation_221520812374601735:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Rows' />
+      </column-instance>
+      <group caption='Tooltip (Solution Name)' hidden='true' name='[Tooltip (Solution Name)]' name-style='unqualified' user:auto-column='sheet_link' user:ui-vit-column='true'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[solution_name]' />
+        </groupfilter>
+      </group>
+      <group caption='Tooltip (State)' hidden='true' name='[Tooltip (State)]' name-style='unqualified' user:auto-column='sheet_link' user:ui-vit-column='true'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[state]' />
+        </groupfilter>
+      </group>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/grant/OneDrive/Documents/My Tableau Repository/ReFED_US_Food_Waste_Solutions_Detail - 2.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/27/2025 01:52:44 AM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='ReFED_US_Food_Waste_Solutions_Detail - Copy' increment-value='%null%' refresh-type='create' rows-inserted='186700' timestamp-start='2025-11-27 01:52:41.840' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>solution_group</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_group]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>solution_group</remote-alias>
+              <ordinal>0</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>solution_priority_action_area</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_priority_action_area]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>solution_priority_action_area</remote-alias>
+              <ordinal>1</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>solution_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[solution_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>solution_name</remote-alias>
+              <ordinal>2</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>96</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sector]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>sector</remote-alias>
+              <ordinal>3</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>sub_sector</remote-alias>
+              <ordinal>4</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_sector_category</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sub_sector_category]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>sub_sector_category</remote-alias>
+              <ordinal>5</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>31</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>state</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[state]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>state</remote-alias>
+              <ordinal>6</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>50</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>food_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[food_type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>food_type</remote-alias>
+              <ordinal>7</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_tons_diversion_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_tons_diversion_potential]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_tons_diversion_potential</remote-alias>
+              <ordinal>8</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_100_year_mtco2e_reduction_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_100_year_mtco2e_reduction_potential]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_100_year_mtco2e_reduction_potential</remote-alias>
+              <ordinal>9</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_100_year_mtch4_reduction_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_100_year_mtch4_reduction_potential]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_100_year_mtch4_reduction_potential</remote-alias>
+              <ordinal>10</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>186700</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_gallons_water_savings_potential</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_gallons_water_savings_potential]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_gallons_water_savings_potential</remote-alias>
+              <ordinal>11</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>143577</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_meal_equivalents_diverted</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_meal_equivalents_diverted]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_meal_equivalents_diverted</remote-alias>
+              <ordinal>12</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>143577</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>jobs_created</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[jobs_created]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>jobs_created</remote-alias>
+              <ordinal>13</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_cost</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_cost]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_us_dollars_cost</remote-alias>
+              <ordinal>14</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>175875</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_gross_financial_benefit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_gross_financial_benefit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_us_dollars_gross_financial_benefit</remote-alias>
+              <ordinal>15</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>175875</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>annual_us_dollars_net_financial_benefit</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[annual_us_dollars_net_financial_benefit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>annual_us_dollars_net_financial_benefit</remote-alias>
+              <ordinal>16</ordinal>
+              <family>ReFED_US_Food_Waste_Solutions_Detail - Copy.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>175875</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#499894'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_100_year_mtch4_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[usr:Calculation_221520812374601735:qk]&quot;</bucket>
+            </map>
+            <map to='#86bcb6'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[__tableau_internal_object_id__].[cnt:ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE:qk]&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]&quot;</bucket>
+            </map>
+            <map to='#a0cbe8'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_100_year_mtco2e_reduction_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#b6992d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:Annual Us Dollars Cost (copy)_221520812376911880:qk]&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[usr:Calculation_221520812370993153:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:jobs_created:qk]&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_gallons_water_savings_potential:qk]&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:Calculation_221520812374515718:qk]&quot;</bucket>
+            </map>
+            <map to='#ffbe7d'>
+              <bucket>&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_meal_equivalents_diverted:qk]&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' id='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv_4E044537B30646F8AAA730CEE6947BAE'>
+            <properties context=''>
+              <relation connection='textscan.1k4038o0d3baf51g92yak1q8bamk' name='ReFED_US_Food_Waste_Solutions_Detail - Copy.csv' table='[ReFED_US_Food_Waste_Solutions_Detail - Copy#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='solution_group' ordinal='0' />
+                  <column datatype='string' name='solution_priority_action_area' ordinal='1' />
+                  <column datatype='string' name='solution_name' ordinal='2' />
+                  <column datatype='string' name='sector' ordinal='3' />
+                  <column datatype='string' name='sub_sector' ordinal='4' />
+                  <column datatype='string' name='sub_sector_category' ordinal='5' />
+                  <column datatype='string' name='state' ordinal='6' />
+                  <column datatype='string' name='food_type' ordinal='7' />
+                  <column datatype='real' name='annual_tons_diversion_potential' ordinal='8' />
+                  <column datatype='real' name='annual_100_year_mtco2e_reduction_potential' ordinal='9' />
+                  <column datatype='real' name='annual_100_year_mtch4_reduction_potential' ordinal='10' />
+                  <column datatype='real' name='annual_gallons_water_savings_potential' ordinal='11' />
+                  <column datatype='real' name='annual_meal_equivalents_diverted' ordinal='12' />
+                  <column datatype='integer' name='jobs_created' ordinal='13' />
+                  <column datatype='real' name='annual_us_dollars_cost' ordinal='14' />
+                  <column datatype='real' name='annual_us_dollars_gross_financial_benefit' ordinal='15' />
+                  <column datatype='real' name='annual_us_dollars_net_financial_benefit' ordinal='16' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <mapsources>
+    <mapsource name='Tableau' />
+  </mapsources>
+  <worksheets>
+    <worksheet name='Diversion vs Net Financial Benefit '>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='federated.03nt4pi04sl6lj1arzlrw094pe08' />
+          </datasources>
+          <datasource-dependencies datasource='federated.03nt4pi04sl6lj1arzlrw094pe08'>
+            <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+            <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+            <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+            <column caption='Annual Us Dollars Net Financial Benefit' datatype='real' name='[annual_us_dollars_net_financial_benefit]' role='measure' type='quantitative' />
+            <column-instance column='[solution_name]' derivation='None' name='[none:solution_name:nk]' pivot='key' type='nominal' />
+            <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+            <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_net_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_net_financial_benefit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='width' field='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]' value='64' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]' />
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]' />
+              <lod column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Solution Name:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Annual Tons Diversion Potential:	</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]>]]></run>
+                <run>&#10;Annual US Dollars Cost: </run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]>]]></run>
+                <run>
+Annual Gross US Dollars Financial Benefit: </run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Annual Us Dollars Net Financial Benefit:	</run>
+                <run bold='true'><![CDATA[<[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true'>&lt;</run>
+                <run bold='true'><![CDATA[Sheet name="Solution gross benefit vs cost" maxwidth="300" maxheight="300" filter="<All Fields>"]]></run>
+                <run bold='true'>&gt;</run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='709' />
+                <format attr='maxwidth' value='709' />
+                <format attr='minheight' value='710' />
+                <format attr='maxheight' value='710' />
+                <format attr='aspect' value='0' />
+                <format attr='minwidth' value='709' />
+                <format attr='maxwidth' value='709' />
+                <format attr='minheight' value='710' />
+                <format attr='maxheight' value='710' />
+                <format attr='aspect' value='0' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_tons_diversion_potential:qk]</rows>
+        <cols>[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_net_financial_benefit:qk]</cols>
+      </table>
+      <simple-id uuid='{CDC815B7-AEA0-47F1-9CEC-C2B4976827D9}' />
+    </worksheet>
+    <worksheet name='Sector Breakdowns'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_State_Food_Surplus_Summary - Copy' name='federated.1l4cpde16pndrm10wp6yl1x9oyxt' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1l4cpde16pndrm10wp6yl1x9oyxt'>
+            <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+            <column-instance column='[sector]' derivation='None' name='[none:sector:nk]' pivot='key' type='nominal' />
+            <column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+            <column-instance column='[year]' derivation='None' name='[none:year:qk]' pivot='key' type='quantitative' />
+            <column caption='Sector' datatype='string' name='[sector]' role='dimension' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tons_surplus]' derivation='Sum' name='[sum:tons_surplus:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tons_waste]' derivation='Sum' name='[sum:tons_waste:qk]' pivot='key' type='quantitative' />
+            <column caption='Tons Surplus' datatype='real' name='[tons_surplus]' role='measure' type='quantitative' />
+            <column caption='Tons Waste' datatype='real' name='[tons_waste]' role='measure' type='quantitative' />
+            <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_tons_diversion_potential:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_tons_diversion_potential:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_waste:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Tooltip (State)]'>
+            <groupfilter function='level-members' level='[state]' user:ui-action-filter='[Action - Sector Breakdowns]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]'>
+            <groupfilter function='level-members' level='[none:state:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:year:qk]' included-values='in-range'>
+            <min>2023</min>
+            <max>2023</max>
+          </filter>
+          <slices>
+            <column>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]</column>
+            <column>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]</column>
+            <column>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:year:qk]</column>
+            <column>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Tooltip (State)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='on' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]' />
+              <lod column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:sector:nk] / [federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names])</rows>
+        <cols>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Multiple Values]</cols>
+      </table>
+      <simple-id uuid='{1D6823C1-18B2-4BF9-A602-DD6AC48EC8DE}' />
+    </worksheet>
+    <worksheet name='Solution gross benefit vs cost'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_Food_Waste_Solutions_Detail - Copy' name='federated.03nt4pi04sl6lj1arzlrw094pe08' />
+          </datasources>
+          <datasource-dependencies datasource='federated.03nt4pi04sl6lj1arzlrw094pe08'>
+            <column caption='Annual Cost' datatype='real' name='[annual_us_dollars_cost]' role='measure' type='quantitative' />
+            <column caption=' Annual Gross Benefit' datatype='real' name='[annual_us_dollars_gross_financial_benefit]' role='measure' type='quantitative' />
+            <column-instance column='[solution_name]' derivation='None' name='[none:solution_name:nk]' pivot='key' type='nominal' />
+            <column caption='Solution Name' datatype='string' name='[solution_name]' role='dimension' type='nominal' />
+            <column-instance column='[annual_us_dollars_cost]' derivation='Sum' name='[sum:annual_us_dollars_cost:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[annual_us_dollars_gross_financial_benefit]' derivation='Sum' name='[sum:annual_us_dollars_gross_financial_benefit:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_cost:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03nt4pi04sl6lj1arzlrw094pe08].[sum:annual_us_dollars_gross_financial_benefit:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[Tooltip (Solution Name)]'>
+            <groupfilter function='level-members' level='[solution_name]' user:ui-action-filter='[Action - Sheet 4]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]'>
+            <groupfilter function='level-members' level='[none:solution_name:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]</column>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk]</column>
+            <column>[federated.03nt4pi04sl6lj1arzlrw094pe08].[Tooltip (Solution Name)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.03nt4pi04sl6lj1arzlrw094pe08].[Multiple Values]</rows>
+        <cols>([federated.03nt4pi04sl6lj1arzlrw094pe08].[none:solution_name:nk] / [federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names])</cols>
+      </table>
+      <simple-id uuid='{4767E763-5104-458D-A928-27519AC66C40}' />
+    </worksheet>
+    <worksheet name='US Food Surplus by State (Tons)'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='ReFED_US_State_Food_Surplus_Summary - Copy' name='federated.1l4cpde16pndrm10wp6yl1x9oyxt' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.1l4cpde16pndrm10wp6yl1x9oyxt'>
+            <column caption='Annual Tons Diversion Potential' datatype='real' name='[annual_tons_diversion_potential]' role='measure' type='quantitative' />
+            <column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+            <column-instance column='[year]' derivation='None' name='[none:year:qk]' pivot='key' type='quantitative' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[annual_tons_diversion_potential]' derivation='Sum' name='[sum:annual_tons_diversion_potential:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tons_surplus]' derivation='Sum' name='[sum:tons_surplus:qk]' pivot='key' type='quantitative' />
+            <column caption='Tons Surplus' datatype='real' name='[tons_surplus]' role='measure' type='quantitative' />
+            <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:year:qk]' included-values='in-range'>
+            <min>2023</min>
+            <max>2023</max>
+          </filter>
+          <slices>
+            <column>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:year:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Longitude (generated)]' field-type='quantitative' max='32945852.006181479' min='24922289.937616151' projection='EPSG:3857' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Latitude (generated)]' field-type='quantitative' max='7126471.6063294727' min='2588603.3275531447' projection='EPSG:3857' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]' value='Food Surplus (Tons)'>
+              <formatted-text>
+                <run>Food Surplus (Tons)</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+          <style-rule element='map'>
+            <format attr='washout' value='0.0' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Multipolygon' />
+            <encodings>
+              <color column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]' />
+              <tooltip column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_tons_diversion_potential:qk]' />
+              <text column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]' />
+              <text column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]' />
+              <lod column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]' />
+              <geometry column='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Geometry (generated)]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true'><![CDATA[<[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]> Food Surplus]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true'><![CDATA[Total: <[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]> tons]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true'><![CDATA[Annual Diversion Potential: <[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:annual_tons_diversion_potential:qk]> tons]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true'>Sector breakdown:</run>
+                <run>Æ&#10;</run>
+                <run bold='true'><![CDATA[<Sheet name="Sector Breakdowns" maxwidth="300" maxheight="300" filter="<All Fields>">]]></run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Latitude (generated)]</rows>
+        <cols>[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{6F0074F5-F44F-43CD-A797-E02F965C9F1B}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='63'>
+    <window class='worksheet' maximized='true' name='US Food Surplus by State (Tons)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[sum:tons_surplus:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{BAD9128D-D902-4FD0-84CD-63BF0E8A7BBC}' />
+    </window>
+    <window class='worksheet' name='Sector Breakdowns'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:state:nk]' type='filter' />
+            <card param='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[none:year:qk]' show-domain='false' show-null-ctrls='false' type='filter' />
+            <card pane-specification-id='3' param='[federated.1l4cpde16pndrm10wp6yl1x9oyxt].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{377F419F-33F6-4931-B76B-8BE3A7DE273A}' />
+    </window>
+    <window class='worksheet' name='Diversion vs Net Financial Benefit '>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4CE5F569-B22C-4B96-97D3-7DDCDDD6ACDE}' />
+    </window>
+    <window class='worksheet' name='Solution gross benefit vs cost'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='2' param='[federated.03nt4pi04sl6lj1arzlrw094pe08].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D7643AAC-71AE-4AF9-A16F-19D6B04BC69F}' />
+    </window>
+  </windows>
+</workbook>

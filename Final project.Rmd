@@ -2,85 +2,121 @@
 title: "Data Vis Final Project"
 author: "Grant Zou"
 date: "2025-10-17"
-output: pdf_document
+output: html_document
+runtime: shiny
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = F, message=F, output=F)
 ```
+<h1>Food Waste in the United States</h1>
+<h2>Introduction</h2> 
+As a kid, I often heard that the United States wastes an exorbitant amount of food. The number that I remember is 40%. When I first learned this, I couldn't believe it. I thought about my meals and I knew that I did not leave 40% of my food on my plate. However, what I didn't think about was all the other places where food is wasted, from places where food is consumed like restaurants, to places where food is sold like grocery stores, to the farms themselves. In this project, I aim to show where our food is being lost, what is causing the waste, and finally what potential solutions exist. To visualize this, I used ReFED's food waste and solutions data. 
+
+To begin, I wanted to understand the scale of the problem. In the stacked bar chart below, you can see that we waste about 30% of our food supply in the United States every year. With the exception of 2020 when Covid began, we have also seen a steady increase in the amount of food wasted every year. This tracks with the 40% percent statistic I heard as a kid as depending on measuring methodology the numbers fluctuate.  
 
 ```{r}
-library(dplyr)
-library(tidyr)
-library(ggplot2)
+library(tidyverse)
 
-solutions_summary <- read.csv(
-  "./Solutions/ReFED_US_Food_Waste_Solutions_Summary.csv",
-  skip = 3,      # Skip the first 3 rows
-  header = TRUE  # Use the first row after skipping as column names
+# original data
+food_waste_total <- data.frame(
+  supply = c(150,147,157,159,182,176,168,163),
+  surpls = c(71.1,71.1,72.9,74.4,54.9,60.2,67.1,72.1), 
+  years = c(2016,2017,2018,2019,2020,2021,2022,2023)
 )
 
+# pivot to long format
+food_long <- food_waste_total %>%
+  pivot_longer(cols = c(supply, surpls),
+               names_to = "type",
+               values_to = "tons") %>%
+  # bring back total for each year
+  left_join(food_waste_total %>%
+              mutate(total = supply + surpls) %>%
+              select(years, total),
+            by = "years")
 
-# --- 1. Select top 10 by net financial benefit ---
-solutions_top10 <- solutions_summary %>%
-  arrange(desc(annual_us_dollars_net_financial_benefit)) %>%
-  slice_head(n = 10)
-
-# --- 2. Pivot to long format (include all 3 financial columns) ---
-solutions_long <- solutions_top10 %>%
-  pivot_longer(
-    cols = c(
-      annual_us_dollars_gross_financial_benefit,
-      annual_us_dollars_cost,
-      annual_us_dollars_net_financial_benefit
-    ),
-    names_to = "type",
-    values_to = "amount"
-  )
-
-# --- 3. Order x-axis by net benefit descending ---
-solutions_long <- solutions_long %>%
+# calculate cumulative sum and middle position
+food_long <- food_long %>%
+  group_by(years) %>%
+  arrange(type) %>%
   mutate(
-    solution_name = factor(
-      solution_name,
-      levels = solutions_top10$solution_name[
-        order(solutions_top10$annual_us_dollars_net_financial_benefit, decreasing = TRUE)
-      ]
-    ),
-    # Order the bars within each group: gross → cost → net
-    type = factor(
-      type,
-      levels = c(
-        "annual_us_dollars_gross_financial_benefit",
-        "annual_us_dollars_cost",
-        "annual_us_dollars_net_financial_benefit"
-      ),
-      labels = c("Gross Financial Benefit", "Cost", "Net Financial Benefit")
+    cum_tons = cumsum(tons),
+    y_mid = cum_tons - tons/2
+  )
+
+# create labels
+food_long <- food_long %>%
+  mutate(
+    label = case_when(
+      type == "supply" ~ paste0(round(tons,1), "M\n(", round(tons/total*100,1), "%)"),
+      type == "surpls" ~ paste0(round(tons,1), "M\n(", round(tons/total*100,1), "%)")
     )
   )
 
-# --- 4. Plot grouped bar chart ---
-ggplot(solutions_long, aes(x = solution_name, y = amount, fill = type)) +
-  geom_col(position = position_dodge(width = 0.8)) +
+# plot
+ggplot(food_long, aes(x = factor(years), y = tons, fill = type)) +
+  geom_col() +
+  geom_text(aes( label = label), color = "white", size = 3.5) +
   labs(
-    x = "Solution Name",
-    y = "US Dollars",
-    title = "Top 10 Solutions by Net Financial Benefit",
-    fill = "Type"
+    x = "Year",
+    y = "Tons (millions)",
+    fill = "Category",
+    title = "Supply and Surplus per Year (Stacked)"
   ) +
-  scale_fill_manual(
-    values = c(
-      "Gross Financial Benefit" = "#2ECC71",  # green
-      "Cost" = "#E74C3C",                    # red
-      "Net Financial Benefit" = "#3498DB"    # blue
-    )
-  ) +
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  )
+  theme_minimal()
 
 ```
+
+
+```{=html}
+<h2>Food Waste by Sector</h2>
+<p>However, knowing that we waste 30% of our food isn't enough. Just like me, I doubt you throw away 30% of the food on your plate at every meal. Where is this food actually being lost then? In the following graph we see food waste broken down by sector. The green bar shows how much of the waste could potentially have been diverted had all food waste solutions been implemented, which I will get to later in this project.</p>
+
+<div class='tableauPlaceholder' id='viz1764210108633' style='position: relative'>
+<noscript>
+  <a href='#'>
+    <img alt='Sector Breakdowns' src='https://public.tableau.com/static/images/Su/Surplusoriginal/SectorBreakdowns/1_rss.png' style='border: none' />
+  </a>
+</noscript>
+<object class='tableauViz' style='display:none;'>
+  <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+  <param name='embed_code_version' value='3' />
+  <param name='site_root' value=''/>
+  <param name='name' value='Surplusoriginal/SectorBreakdowns' />
+  <param name='tabs' value='no' />
+  <param name='toolbar' value='yes' />
+  <param name='static_image' value='https://public.tableau.com/static/images/Su/Surplusoriginal/SectorBreakdowns/1.png' />
+  <param name='animate_transition' value='yes' />
+  <param name='display_static_image' value='yes' />
+  <param name='display_spinner' value='yes' />
+  <param name='display_overlay' value='yes' />
+  <param name='display_count' value='yes' />
+  <param name='language' value='en-US' />
+  <param name='filter' value='publish=yes' />
+</object>
+</div>
+
+<script type='text/javascript'>
+var divElement = document.getElementById('viz1764210108633');
+var vizElement = divElement.getElementsByTagName('object')[0];
+vizElement.style.width='100%';
+vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+var scriptElement = document.createElement('script');
+scriptElement.src='https://public.tableau.com/javascripts/api/viz_v1.js';
+vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script> 
+<p>Here we can see that while the primary cause of food waste is coming from the residential sector, the residential sector makes up only a bit over 1/3 of total food waste in the United States. This would mean about 10% of our total food supply is lost in residential situations, including things like throwing away leftovers and expired food. This explains how on an individual level it may feel like we aren't wasting excessive amounts of food, but how we can still be wasting 1/3 of our total food supply as a country. The next largest sector of food waste is the agricultural sector, followed by manufacturing and food service, and finally retail. These other 4 sectors account for the remaining 2/3 of total food waste, showing that to effectively take on food waste in the United States we must look for solutions in all sectors.</p>
+```
+
+Additionally, not all states face the same food waste challenges. In the following graphic, you can see the amount of waste each state generates and in what sectors. States with large populations generate more waste, and notably, California generates 13 million tons due to both its population and large agricultural industry. 
+```{=html}
+<div class='tableauPlaceholder' id='viz1764211040420' style='position: relative'><noscript><a href='#'><img alt='US Food Surplus by State (Tons) ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Su&#47;Surplusoriginal&#47;USFoodSurplusbyStateTons&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='views&#47;Surplusoriginal&#47;USFoodSurplusbyStateTons?:language=en-US&amp;:embed=true&amp;publish=yes&amp;:sid=&amp;:redirect=auth' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Su&#47;Surplusoriginal&#47;USFoodSurplusbyStateTons&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1764211040420');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+```
+
+
+<h2>What Causes Food Waste?</h2>
+After understanding where the food waste was occurring, I wanted to know what was causing the waste. In the following treemap, you can explore the largest causes of food waste, filtered by year, sector, and broken down further within each cause group. 
 
 ```{r}
 library(shiny)
@@ -245,6 +281,10 @@ output$treemap_name <- renderPlotly({
 shinyApp(ui, server)
 
 ```
+Trimmings and byproducts is by far the largest category of food waste in the United States. This is due to the fact that both the residential and manufacturing sectors produce significant amounts of this kind of waste and they are two of the largest sectors by waste generated. This is followed by food that is not harvested from the agricultural sector, which is the primary cause of food waste in the agricultural sector. The third major cause of food waste in the United States is excess, which is primarily a result of the food service and residential sectors. 
+
+<h2>Food Waste in Colleges</h2>
+ReFED's data is extremely detailed and breaks down each sector into sub sectors. For example, Food Service is broken down into 16 sub sectors such as Full Service Restaurant and Health Care, which themselves are broken down into sub sector categories like Mexican and Pizza, or Hospitals and Senior Living. It would take far too long and far too many visualizations to meaningfully analyze all of the categories, so instead I chose to focus on just one: Colleges and Universities. During my four years at UVA, I have always had at least 50 swipes per semester and frequently eat at the dining halls, so I have gotten an idea of the amount of food prepared, the amount left at the end of the night, and the amount thrown out at the dish return. Now I want to see how it is actually reflected in the data. First I wanted to see what the most wasted kinds of food were. 
 
 ```{r}
 library(dplyr)
@@ -252,6 +292,8 @@ library(ggplot2)
 library(scales)  # for percent formatting
 
 # ---- Filter data ----
+surplus_detail<-read.csv("Food Surplus/ReFED_US_State_Food_Surplus_Detail.csv",
+                         skip = 3, header = TRUE, stringsAsFactors = FALSE)
 filtered_surplus_data <- surplus_detail %>%
   filter(year == 2023, sub_sector == "Colleges & Universities") %>%
   group_by(food_type) %>%
@@ -279,6 +321,86 @@ ggplot(filtered_surplus_data, aes(x = reorder(food_type, -tons_surplus), y = ton
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ```
+
+In this pareto chart, you can see that prepared foods are the most wasted food by an overwhelming majority. Prepared foods are anything that is served to clients in the food service industry, so unfortunately it doesn't tell us much aside from the fact that Colleges and Universities are wasting a ton of food that they are trying to serve. Since the amount of non-prepared food wasted is so low, this indicates that most food is making it to being cooked and served, and not much is being thrown out beforehand, which is good. 
+
+<h2>Food Waste Solutions</h2>
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+solutions_summary <- read.csv(
+  "./Solutions/ReFED_US_Food_Waste_Solutions_Summary.csv",
+  skip = 3,      # Skip the first 3 rows
+  header = TRUE  # Use the first row after skipping as column names
+)
+
+
+# --- 1. Select top 10 by net financial benefit ---
+solutions_top10 <- solutions_summary %>%
+  arrange(desc(annual_us_dollars_net_financial_benefit)) %>%
+  slice_head(n = 10)
+
+# --- 2. Pivot to long format (include all 3 financial columns) ---
+solutions_long <- solutions_top10 %>%
+  pivot_longer(
+    cols = c(
+      annual_us_dollars_gross_financial_benefit,
+      annual_us_dollars_cost,
+      annual_us_dollars_net_financial_benefit
+    ),
+    names_to = "type",
+    values_to = "amount"
+  )
+
+# --- 3. Order x-axis by net benefit descending ---
+solutions_long <- solutions_long %>%
+  mutate(
+    solution_name = factor(
+      solution_name,
+      levels = solutions_top10$solution_name[
+        order(solutions_top10$annual_us_dollars_net_financial_benefit, decreasing = TRUE)
+      ]
+    ),
+    # Order the bars within each group: gross → cost → net
+    type = factor(
+      type,
+      levels = c(
+        "annual_us_dollars_gross_financial_benefit",
+        "annual_us_dollars_cost",
+        "annual_us_dollars_net_financial_benefit"
+      ),
+      labels = c("Gross Financial Benefit", "Cost", "Net Financial Benefit")
+    )
+  )
+
+# --- 4. Plot grouped bar chart ---
+ggplot(solutions_long, aes(x = solution_name, y = amount, fill = type)) +
+  geom_col(position = position_dodge(width = 0.8)) +
+  labs(
+    x = "Solution Name",
+    y = "US Dollars",
+    title = "Top 10 Solutions by Net Financial Benefit",
+    fill = "Type"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Gross Financial Benefit" = "#2ECC71",  # green
+      "Cost" = "#E74C3C",                    # red
+      "Net Financial Benefit" = "#3498DB"    # blue
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+```
+
+
+<h2>Food Surplus Causes in Colleges and Universities</h2>
 
 ```{r}
 cause_summary <- causes_summary %>%
